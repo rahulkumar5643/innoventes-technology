@@ -2,7 +2,10 @@ package com.innoventes.test.app.service.impl;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
+import com.innoventes.test.app.dto.CompanyDTO;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -53,4 +56,28 @@ public class CompanyServiceImpl implements CompanyService {
 						ApplicationErrorCodes.COMPANY_NOT_FOUND));
 		companyRepository.deleteById(existingCompanyRecord.getId());
 	}
+
+    @Override
+    public Company getById(Long id) {
+
+        Optional<Company> existingCompanyRecord = companyRepository.findById(id);
+        Company comp = new Company();
+        if(existingCompanyRecord.isPresent()){
+            existingCompanyRecord.get();
+            BeanUtils.copyProperties(existingCompanyRecord,comp);
+
+        }
+        return comp;
+    }
+
+    @Override
+    public Company getByCompanyCode(String companyCode) {
+        Optional<Company> existingCompanyRecord = companyRepository.findByCompanyCode(companyCode);
+        Company comp = new Company();
+        if(existingCompanyRecord.isPresent()){
+            existingCompanyRecord.get();
+            BeanUtils.copyProperties(existingCompanyRecord,comp);
+        }
+        return comp;
+    }
 }

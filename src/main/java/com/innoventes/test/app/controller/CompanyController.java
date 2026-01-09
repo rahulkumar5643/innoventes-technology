@@ -66,6 +66,19 @@ public class CompanyController {
 		return ResponseEntity.created(location).body(newCompanyDTO);
 	}
 
+    @GetMapping(value = "/companies/{id}")
+    public ResponseEntity<Company> getCompanyDetailsById(@PathVariable Long id){
+        Company company = companyService.getById(id);
+
+        return new ResponseEntity<>(company,HttpStatus.OK);
+    }
+
+    @GetMapping(value = "/companies/{companycode}")
+    public ResponseEntity<Company> getCompanyDetailsById(@PathVariable String companyCode){
+        Company company = companyService.getByCompanyCode(companyCode);
+
+        return new ResponseEntity<>(company,HttpStatus.OK);
+    }
 	@PutMapping(value = "/companies/{id}")
 	public ResponseEntity<CompanyDTO> updateCompany(@PathVariable(value = "id") Long id,
 			@Valid @RequestBody CompanyDTO companyDTO) throws ValidationException {
